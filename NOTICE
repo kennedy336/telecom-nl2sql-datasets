@@ -1,0 +1,94 @@
+Telecom NL2SQL FR
+Copyright 2026 Kennedy (kennedy336)
+
+Ce produit est distribué sous la licence Apache, version 2.0 (fichier LICENSE).
+Il contient des données reprises ou adaptées de sources tierces, listées ci-dessous
+avec leurs auteurs et leurs licences. Toute redistribution doit conserver ce fichier.
+
+----------------------------------------------------------------------
+1. IBM Telco Customer Churn
+----------------------------------------------------------------------
+Auteur : IBM (données d'exemple d'une entreprise télécom fictive,
+         7 043 clients ; « Source: IBM » dans les exemples IBM Cognos Analytics).
+Source officielle : dépôt IBM « telco-customer-churn-on-icp4d »,
+  fichier data/Telco-Customer-Churn.csv
+  https://github.com/IBM-Labs/telco-customer-churn-on-icp4d
+  (anciennement https://github.com/IBM/telco-customer-churn-on-icp4d)
+Description IBM : https://www.ibm.com/docs/en/cognos-analytics/11.1.0?topic=samples-telco-customer-churn
+Licence : Apache License 2.0 (licence du dépôt IBM qui distribue le fichier).
+Repris dans : sources/ibm_telco/dataset.csv, identique au fichier IBM
+  (même empreinte Git 3de7a612d1609f25f21a455bda77948729369002 ;
+  SHA-256 16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91),
+  et les tables crm.* de la base telecom.
+Modifications : renommage et typage des colonnes, répartition dans un schéma
+  relationnel, dates d'inscription et de résiliation reconstituées à partir de
+  l'ancienneté, ajout de données synthétiques reliées aux clients.
+
+----------------------------------------------------------------------
+2. gretelai/synthetic_text_to_sql
+----------------------------------------------------------------------
+Auteurs : Yev Meyer, Marjan Emadi, Dhruv Nathawani, Lipika Ramaswamy,
+  Kendrick Boyd, Maarten Van Segbroeck, Matthew Grossman, Piotr Mlocek,
+  Drew Newberry (Gretel.ai), avril 2024.
+Source : https://huggingface.co/datasets/gretelai/synthetic_text_to_sql
+Licence : Apache License 2.0.
+Repris dans : dataset/seeds/gretel_telecom_seeds.jsonl (100 exemples copiés
+  tels quels) ; les gabarits du dataset adaptent leurs structures de questions
+  et de requêtes à la base telecom, en français.
+
+----------------------------------------------------------------------
+3. trl-lab/SQaLe-text-to-SQL-dataset
+----------------------------------------------------------------------
+Auteurs : Cornelius Wolff, Daniel Gomm, Madelon Hulsebos (TRL Lab), 2025.
+  « SQaLe: A large text-to-SQL corpus grounded in real schemas »,
+  EurIPS 2025 Workshop: AI for Tabular Data.
+Source : https://huggingface.co/datasets/trl-lab/SQaLe-text-to-SQL-dataset
+Licence : MIT.
+Schémas d'origine : SchemaPile (Till Döhmen, Radu Geacu, Madelon Hulsebos,
+  Sebastian Schelter, 2024). Aucun schéma SchemaPile n'est repris ici.
+Repris dans : dataset/seeds/other_telecom_seeds.jsonl (26 questions et
+  requêtes copiées telles quelles ; 14 inspirent des gabarits).
+
+Texte de la licence MIT, qui s'applique à ces 26 exemples :
+
+  Copyright (c) 2025 the SQaLe authors (TRL Lab)
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in
+  all copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+----------------------------------------------------------------------
+4. NumbersStation/NSText2SQL — sous-ensemble sql_create_context
+----------------------------------------------------------------------
+Auteurs : Numbers Station Labs (NSText2SQL, juillet 2023) ;
+  b-mc2 (sql-create-context, 2023), construit à partir de WikiSQL
+  (Victor Zhong, Caiming Xiong, Richard Socher, « Seq2SQL », 2017).
+Sources : https://huggingface.co/datasets/NumbersStation/NSText2SQL
+          https://huggingface.co/datasets/b-mc2/sql-create-context
+Licence : CC BY 4.0 (licence indiquée pour sql_create_context),
+  https://creativecommons.org/licenses/by/4.0/
+Repris dans : dataset/seeds/other_telecom_seeds.jsonl (4 questions et
+  requêtes copiées telles quelles ; 1 inspire un gabarit). Modification :
+  extraction de la question et de la requête.
+
+----------------------------------------------------------------------
+Données propres au projet
+----------------------------------------------------------------------
+Les tables synthétiques (provinces, forfaits, usage, factures, paiements,
+tickets, réseau, règles métier), toutes les paires question/SQL en français,
+les dialogues de suivi et les scripts ont été créés pour ce projet, avec l'aide
+de l'assistant Claude Code (Anthropic), et sont publiés sous Apache 2.0.

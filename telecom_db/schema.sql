@@ -1,6 +1,6 @@
 -- =====================================================================
 -- Base télécom de démonstration pour le projet NL-to-SQL
--- Cœur : IBM Telco Customer Churn (7 043 clients réels, CC BY 4.0)
+-- Cœur : IBM Telco Customer Churn (7 043 clients fictifs, données d'exemple IBM, Apache 2.0)
 -- Extensions synthétiques reproductibles : facturation, usage, support, réseau
 -- Date de photographie (snapshot) des données : 2025-12-31
 -- =====================================================================

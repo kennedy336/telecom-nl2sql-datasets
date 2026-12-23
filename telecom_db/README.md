@@ -3,7 +3,7 @@
 Instance PostgreSQL 19 dédiée au projet, sur `localhost:5433`, base `telecom`.
 Elle remplace l'ancienne base du projet, qui n'existe plus.
 
-- **Cœur réel** : IBM Telco Customer Churn (7 043 clients, CC BY 4.0), le jeu d'origine du projet.
+- **Cœur IBM** : IBM Telco Customer Churn (7 043 clients fictifs, données d'exemple IBM, Apache 2.0), le jeu d'origine du projet.
 - **Extensions synthétiques reproductibles** (graine fixe) : provinces, forfaits, abonnements,
   usage mensuel, factures, paiements, tickets, sites radio, incidents et investissements réseau.
 - **Date de photographie** : 31/12/2025. Historique d'activité : janvier 2024 à décembre 2025.

@@ -41,6 +41,7 @@ Les chiffres exacts de chaque génération sont dans `output/stats.json`.
 | `output/project_exports/sft_train.jsonl` | Train au format conversationnel pour l'affinage (`messages`) |
 | `seeds/gretel_telecom_seeds.jsonl` | Les 100 graines Gretel |
 | `seeds/other_telecom_seeds.jsonl` | Les 30 graines d'autres datasets |
+| `hf/pairs/*.parquet`, `hf/followups/*.parquet` | Copie Parquet des splits pour Hugging Face (`validation` = dev ; `slot_values` et `result_preview` en texte JSON), produite par `scripts/nl2sql/export_hf.py` |
 
 ### Champs d'une paire
 
@@ -61,7 +62,7 @@ few-shot), évaluer EX / VES, et éventuellement affiner un modèle.
 ## Construction
 
 1. **Base** : reconstruite à partir d'IBM Telco Customer Churn (le jeu d'origine du projet,
-   7 043 clients réels), étendue par des tables synthétiques cohérentes et reproductibles.
+   7 043 clients fictifs, données d'exemple IBM), étendue par des tables synthétiques cohérentes et reproductibles.
 2. **Graines** : 100 exemples télécom de Gretel tirés par strates de complexité SQL
    (requêtes de lecture uniquement), plus 30 exemples télécom trouvés dans SQaLe et
    NSText2SQL via l'API de recherche Hugging Face.
@@ -154,13 +155,16 @@ suivent bien les règles. Détail dans `output/rule_robustness.json`.
 
 ## Licences et provenance
 
+Le dataset est publié sous licence Apache 2.0 (`../LICENSE`). Les parties reprises de tiers
+gardent leur licence ; les sources, leurs auteurs et leurs licences sont détaillés dans
+`../NOTICE` et dans la fiche à la racine du dépôt (`../README.md`).
+
 | Source | Licence | Usage |
 | --- | --- | --- |
-| IBM Telco Customer Churn (miroir Hugging Face `scikit-learn/churn-prediction`) | CC BY 4.0 | Données clients de la base |
+| IBM Telco Customer Churn (dépôt officiel IBM `telco-customer-churn-on-icp4d`) | Apache 2.0 | Données clients de la base |
 | gretelai/synthetic_text_to_sql | Apache 2.0 | Graines (structures de questions et requêtes) |
-| trl-lab/SQaLe-text-to-SQL-dataset, NumbersStation/NSText2SQL | voir leurs cartes Hugging Face | Graines complémentaires |
-
-Toute redistribution doit citer IBM (CC BY 4.0) et Gretel (Apache 2.0).
+| trl-lab/SQaLe-text-to-SQL-dataset | MIT | Graines complémentaires |
+| NumbersStation/NSText2SQL, sous-ensemble b-mc2/sql-create-context (issu de WikiSQL) | CC BY 4.0 | Graines complémentaires |
 
 ## Régénérer
 
@@ -178,6 +182,9 @@ python scripts/nl2sql/verify_dataset.py
 ```
 ```powershell
 python scripts/nl2sql/test_rule_robustness.py
+```
+```powershell
+python scripts/nl2sql/export_hf.py
 ```
 
 La génération est déterministe (graines aléatoires fixes) : les mêmes commandes

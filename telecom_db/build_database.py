@@ -1,6 +1,6 @@
 """Crée et peuple la base télécom de démonstration.
 
-- Cœur réel : IBM Telco Customer Churn (sources/ibm_telco/dataset.csv, CC BY 4.0).
+- Cœur : IBM Telco Customer Churn (sources/ibm_telco/dataset.csv, données d'exemple IBM, Apache 2.0).
 - Extensions synthétiques, reproductibles (graine fixe), cohérentes avec le cœur :
   régions, forfaits, abonnements, usage, factures, paiements, tickets, sites,
   incidents et investissements réseau.
