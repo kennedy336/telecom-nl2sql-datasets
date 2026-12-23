@@ -42,6 +42,10 @@ configs:
 
 # Telecom NL2SQL FR
 
+> **Le dataset est publié à deux endroits :**
+> - **Hugging Face** : [huggingface.co/datasets/Kendji336/telecom-nl2sql-fr](https://huggingface.co/datasets/Kendji336/telecom-nl2sql-fr), avec la visionneuse et `load_dataset`
+> - **GitHub** : [github.com/kennedy336/telecom-nl2sql-datasets](https://github.com/kennedy336/telecom-nl2sql-datasets), avec la base, les scripts et l'historique
+
 Jeu de données de **questions en français et de requêtes PostgreSQL** sur une base télécom
 de démonstration : clients, churn, forfaits, usage, facturation, support et réseau.
 Chaque requête a été exécutée sur la base, et seules celles qui renvoient un résultat
