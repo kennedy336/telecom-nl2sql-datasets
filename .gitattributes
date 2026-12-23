@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.parquet binary
+*.parquet filter=lfs diff=lfs merge=lfs -text
+*.jsonl filter=lfs diff=lfs merge=lfs -text
+dataset/output/project_exports/*.csv filter=lfs diff=lfs merge=lfs -text
+dataset/output/project_exports/*.json filter=lfs diff=lfs merge=lfs -text
+sources/**/*.csv filter=lfs diff=lfs merge=lfs -text

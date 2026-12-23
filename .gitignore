@@ -1,0 +1,19 @@
+# Secrets et données locales
+telecom_db/db.env
+telecom_db/pgdata/
+telecom_db/pgdata.log
+__pycache__/
+*.pyc
+
+# Sources volumineuses retéléchargeables (voir README) ; seul le CSV IBM est versionné
+sources/gretel/
+sources/hf_telecom_probe/
+
+# Journaux de génération
+dataset/output/_build.log
+
+# Projet applicatif : dépôt Git séparé
+nl2sql-app/
+
+# Réglages locaux de l'éditeur ou de l'assistant
+.claude/

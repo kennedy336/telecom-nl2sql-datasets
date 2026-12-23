@@ -1,0 +1,60 @@
+{
+  "requetes_distinctes": 1964,
+  "scenarios": {
+    "operateur_strict": {
+      "description": "Churn silencieux et involontaire, dormants exclus des actifs, CA encaissé hors taxes (16 %), ARPU sur les clients consommateurs, tolérance de paiement de 5 jours, base de churn au début de période.",
+      "regles_modifiees": {
+        "churn.include_silent": "true",
+        "churn.silent_after_days": "120",
+        "churn.include_involuntary": "true",
+        "churn.involuntary_unpaid_invoices": "2",
+        "customers.dormant_counts_as_active": "false",
+        "customers.dormancy_days": "60",
+        "revenue.basis": "collected",
+        "revenue.tax_rate_pct": "16",
+        "revenue.arpu_exclude_inactive_months": "true",
+        "billing.late_grace_days": "5",
+        "churn.rate_base": "present_at_start"
+      },
+      "erreurs": 0,
+      "exemples_erreurs": [],
+      "resultats_modifies": 560,
+      "resultats_modifies_parmi_requetes_avec_regles": 560,
+      "requetes_avec_regles": 1278,
+      "resultats_modifies_parmi_requetes_sans_regles": 0
+    },
+    "segments_et_service": {
+      "description": "Autres seuils de segmentation (6/24 mois, 50/90 USD), SLA plus exigeants (12/48/120 h), CSAT à 5/5, incident long dès 12 h.",
+      "regles_modifiees": {
+        "segmentation.tenure_new_max_months": "6",
+        "segmentation.tenure_loyal_min_months": "24",
+        "segmentation.value_low_max_usd": "50",
+        "segmentation.value_high_min_usd": "90",
+        "support.sla_high_hours": "12",
+        "support.sla_medium_hours": "48",
+        "support.sla_low_hours": "120",
+        "support.csat_min_score": "5",
+        "network.long_incident_hours": "12"
+      },
+      "erreurs": 0,
+      "exemples_erreurs": [],
+      "resultats_modifies": 65,
+      "resultats_modifies_parmi_requetes_avec_regles": 65,
+      "requetes_avec_regles": 1278,
+      "resultats_modifies_parmi_requetes_sans_regles": 0
+    },
+    "date_de_reference_mi_2025": {
+      "description": "Indicateurs calculés au 30 juin 2025 au lieu du 31 décembre 2025.",
+      "regles_modifiees": {
+        "general.reference_date": "2025-06-30"
+      },
+      "erreurs": 0,
+      "exemples_erreurs": [],
+      "resultats_modifies": 711,
+      "resultats_modifies_parmi_requetes_avec_regles": 711,
+      "requetes_avec_regles": 1278,
+      "resultats_modifies_parmi_requetes_sans_regles": 0
+    }
+  },
+  "regles_revenues_aux_valeurs_par_defaut": true
+}
