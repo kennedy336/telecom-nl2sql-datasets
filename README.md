@@ -76,8 +76,8 @@ Le split `validation` correspond aux fichiers `dev` du dépôt.
 ```python
 from datasets import load_dataset
 
-paires = load_dataset("kennedy336/telecom-nl2sql-fr", "pairs")
-dialogues = load_dataset("kennedy336/telecom-nl2sql-fr", "followups")
+paires = load_dataset("Kendji336/telecom-nl2sql-fr", "pairs")
+dialogues = load_dataset("Kendji336/telecom-nl2sql-fr", "followups")
 ```
 
 Pour évaluer un modèle, il faut la base : la section « Reconstruire de zéro » explique
